@@ -32,7 +32,7 @@ class WorkerPollerInfo extends \Google\Protobuf\Internal\Message
     protected $is_autoscaling = false;
     /**
      * Number of pollers this poller pool is currently targeting, which may differ from current_pollers.
-     * 0 if unknown, such as a poller pool of fixed size.
+     * 0 if the SDK does not report a target. See is_autoscaling for whether the target can change.
      *
      * Generated from protobuf field <code>int32 target_pollers = 4;</code>
      */
@@ -51,7 +51,7 @@ class WorkerPollerInfo extends \Google\Protobuf\Internal\Message
      *           Set true if the number of concurrent pollers is auto-scaled
      *     @type int $target_pollers
      *           Number of pollers this poller pool is currently targeting, which may differ from current_pollers.
-     *           0 if unknown, such as a poller pool of fixed size.
+     *           0 if the SDK does not report a target. See is_autoscaling for whether the target can change.
      * }
      */
     public function __construct($data = NULL) {
@@ -143,7 +143,7 @@ class WorkerPollerInfo extends \Google\Protobuf\Internal\Message
 
     /**
      * Number of pollers this poller pool is currently targeting, which may differ from current_pollers.
-     * 0 if unknown, such as a poller pool of fixed size.
+     * 0 if the SDK does not report a target. See is_autoscaling for whether the target can change.
      *
      * Generated from protobuf field <code>int32 target_pollers = 4;</code>
      * @return int
@@ -155,7 +155,7 @@ class WorkerPollerInfo extends \Google\Protobuf\Internal\Message
 
     /**
      * Number of pollers this poller pool is currently targeting, which may differ from current_pollers.
-     * 0 if unknown, such as a poller pool of fixed size.
+     * 0 if the SDK does not report a target. See is_autoscaling for whether the target can change.
      *
      * Generated from protobuf field <code>int32 target_pollers = 4;</code>
      * @param int $var

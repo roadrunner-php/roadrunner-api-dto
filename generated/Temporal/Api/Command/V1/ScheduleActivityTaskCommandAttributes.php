@@ -103,6 +103,10 @@ class ScheduleActivityTaskCommandAttributes extends \Google\Protobuf\Internal\Me
      * Generated from protobuf field <code>.temporal.api.common.v1.Priority priority = 14;</code>
      */
     protected $priority = null;
+    /**
+     * Generated from protobuf field <code>.temporal.api.session.v1.ActivitySessionOptions session_options = 15;</code>
+     */
+    protected $session_options = null;
 
     /**
      * Constructor.
@@ -152,6 +156,7 @@ class ScheduleActivityTaskCommandAttributes extends \Google\Protobuf\Internal\Me
      *     @type \Temporal\Api\Common\V1\Priority $priority
      *           Priority metadata. If this message is not present, or any fields are not
      *           present, they inherit the values from the workflow.
+     *     @type \Temporal\Api\Session\V1\ActivitySessionOptions $session_options
      * }
      */
     public function __construct($data = NULL) {
@@ -603,6 +608,37 @@ class ScheduleActivityTaskCommandAttributes extends \Google\Protobuf\Internal\Me
     public function setPriority(\Temporal\Api\Common\V1\Priority|null $var)
     {
         $this->priority = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>.temporal.api.session.v1.ActivitySessionOptions session_options = 15;</code>
+     * @return \Temporal\Api\Session\V1\ActivitySessionOptions|null
+     */
+    public function getSessionOptions()
+    {
+        return $this->session_options;
+    }
+
+    public function hasSessionOptions()
+    {
+        return isset($this->session_options);
+    }
+
+    public function clearSessionOptions()
+    {
+        unset($this->session_options);
+    }
+
+    /**
+     * Generated from protobuf field <code>.temporal.api.session.v1.ActivitySessionOptions session_options = 15;</code>
+     * @param \Temporal\Api\Session\V1\ActivitySessionOptions $var
+     * @return $this
+     */
+    public function setSessionOptions(\Temporal\Api\Session\V1\ActivitySessionOptions|null $var)
+    {
+        $this->session_options = $var;
 
         return $this;
     }

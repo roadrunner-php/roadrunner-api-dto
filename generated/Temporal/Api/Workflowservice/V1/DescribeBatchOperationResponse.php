@@ -81,7 +81,7 @@ class DescribeBatchOperationResponse extends \Google\Protobuf\Internal\Message
      */
     protected $query = '';
     /**
-     * Executions is the list of workflow OR standalone activity executions to apply the batch operation
+     * Executions is the list of workflow, standalone activity, or standalone Nexus operation executions to apply the batch operation
      *
      * Generated from protobuf field <code>repeated .temporal.api.common.v1.Execution executions = 12;</code>
      */
@@ -116,7 +116,7 @@ class DescribeBatchOperationResponse extends \Google\Protobuf\Internal\Message
      *     @type string $query
      *           Query is the visibility query that defines the group of workflow to apply the batch operation
      *     @type \Temporal\Api\Common\V1\Execution[] $executions
-     *           Executions is the list of workflow OR standalone activity executions to apply the batch operation
+     *           Executions is the list of workflow, standalone activity, or standalone Nexus operation executions to apply the batch operation
      * }
      */
     public function __construct($data = NULL) {
@@ -429,7 +429,7 @@ class DescribeBatchOperationResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Executions is the list of workflow OR standalone activity executions to apply the batch operation
+     * Executions is the list of workflow, standalone activity, or standalone Nexus operation executions to apply the batch operation
      *
      * Generated from protobuf field <code>repeated .temporal.api.common.v1.Execution executions = 12;</code>
      * @return RepeatedField<\Temporal\Api\Common\V1\Execution>
@@ -440,7 +440,7 @@ class DescribeBatchOperationResponse extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Executions is the list of workflow OR standalone activity executions to apply the batch operation
+     * Executions is the list of workflow, standalone activity, or standalone Nexus operation executions to apply the batch operation
      *
      * Generated from protobuf field <code>repeated .temporal.api.common.v1.Execution executions = 12;</code>
      * @param \Temporal\Api\Common\V1\Execution[] $var

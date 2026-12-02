@@ -102,6 +102,13 @@ class ActivityTaskScheduledEventAttributes extends \Google\Protobuf\Internal\Mes
      * Generated from protobuf field <code>.temporal.api.common.v1.Priority priority = 14;</code>
      */
     protected $priority = null;
+    /**
+     * Preserves the scheduling command's session routing options so activity state
+     * can be reconstructed from history.
+     *
+     * Generated from protobuf field <code>.temporal.api.session.v1.ActivitySessionOptions session_options = 15;</code>
+     */
+    protected $session_options = null;
 
     /**
      * Constructor.
@@ -148,6 +155,9 @@ class ActivityTaskScheduledEventAttributes extends \Google\Protobuf\Internal\Mes
      *     @type \Temporal\Api\Common\V1\Priority $priority
      *           Priority metadata. If this message is not present, or any fields are not
      *           present, they inherit the values from the workflow.
+     *     @type \Temporal\Api\Session\V1\ActivitySessionOptions $session_options
+     *           Preserves the scheduling command's session routing options so activity state
+     *           can be reconstructed from history.
      * }
      */
     public function __construct($data = NULL) {
@@ -602,6 +612,43 @@ class ActivityTaskScheduledEventAttributes extends \Google\Protobuf\Internal\Mes
     public function setPriority(\Temporal\Api\Common\V1\Priority|null $var)
     {
         $this->priority = $var;
+
+        return $this;
+    }
+
+    /**
+     * Preserves the scheduling command's session routing options so activity state
+     * can be reconstructed from history.
+     *
+     * Generated from protobuf field <code>.temporal.api.session.v1.ActivitySessionOptions session_options = 15;</code>
+     * @return \Temporal\Api\Session\V1\ActivitySessionOptions|null
+     */
+    public function getSessionOptions()
+    {
+        return $this->session_options;
+    }
+
+    public function hasSessionOptions()
+    {
+        return isset($this->session_options);
+    }
+
+    public function clearSessionOptions()
+    {
+        unset($this->session_options);
+    }
+
+    /**
+     * Preserves the scheduling command's session routing options so activity state
+     * can be reconstructed from history.
+     *
+     * Generated from protobuf field <code>.temporal.api.session.v1.ActivitySessionOptions session_options = 15;</code>
+     * @param \Temporal\Api\Session\V1\ActivitySessionOptions $var
+     * @return $this
+     */
+    public function setSessionOptions(\Temporal\Api\Session\V1\ActivitySessionOptions|null $var)
+    {
+        $this->session_options = $var;
 
         return $this;
     }

@@ -109,6 +109,9 @@ class StartBatchOperationRequest extends \Google\Protobuf\Internal\Message
      *     @type \Temporal\Api\Batch\V1\BatchOperationCancelActivities $cancel_activities_operation
      *     @type \Temporal\Api\Batch\V1\BatchOperationTerminateActivities $terminate_activities_operation
      *     @type \Temporal\Api\Batch\V1\BatchOperationDeleteActivities $delete_activities_operation
+     *     @type \Temporal\Api\Batch\V1\BatchOperationCancelNexusOperations $cancel_nexus_operations_operation
+     *     @type \Temporal\Api\Batch\V1\BatchOperationTerminateNexusOperations $terminate_nexus_operations_operation
+     *     @type \Temporal\Api\Batch\V1\BatchOperationDeleteNexusOperations $delete_nexus_operations_operation
      * }
      */
     public function __construct($data = NULL) {
@@ -631,6 +634,84 @@ class StartBatchOperationRequest extends \Google\Protobuf\Internal\Message
     public function setDeleteActivitiesOperation(\Temporal\Api\Batch\V1\BatchOperationDeleteActivities|null $var)
     {
         $this->writeOneof(21, $var);
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>.temporal.api.batch.v1.BatchOperationCancelNexusOperations cancel_nexus_operations_operation = 23;</code>
+     * @return \Temporal\Api\Batch\V1\BatchOperationCancelNexusOperations|null
+     */
+    public function getCancelNexusOperationsOperation()
+    {
+        return $this->readOneof(23);
+    }
+
+    public function hasCancelNexusOperationsOperation()
+    {
+        return $this->hasOneof(23);
+    }
+
+    /**
+     * Generated from protobuf field <code>.temporal.api.batch.v1.BatchOperationCancelNexusOperations cancel_nexus_operations_operation = 23;</code>
+     * @param \Temporal\Api\Batch\V1\BatchOperationCancelNexusOperations $var
+     * @return $this
+     */
+    public function setCancelNexusOperationsOperation(\Temporal\Api\Batch\V1\BatchOperationCancelNexusOperations|null $var)
+    {
+        $this->writeOneof(23, $var);
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>.temporal.api.batch.v1.BatchOperationTerminateNexusOperations terminate_nexus_operations_operation = 24;</code>
+     * @return \Temporal\Api\Batch\V1\BatchOperationTerminateNexusOperations|null
+     */
+    public function getTerminateNexusOperationsOperation()
+    {
+        return $this->readOneof(24);
+    }
+
+    public function hasTerminateNexusOperationsOperation()
+    {
+        return $this->hasOneof(24);
+    }
+
+    /**
+     * Generated from protobuf field <code>.temporal.api.batch.v1.BatchOperationTerminateNexusOperations terminate_nexus_operations_operation = 24;</code>
+     * @param \Temporal\Api\Batch\V1\BatchOperationTerminateNexusOperations $var
+     * @return $this
+     */
+    public function setTerminateNexusOperationsOperation(\Temporal\Api\Batch\V1\BatchOperationTerminateNexusOperations|null $var)
+    {
+        $this->writeOneof(24, $var);
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>.temporal.api.batch.v1.BatchOperationDeleteNexusOperations delete_nexus_operations_operation = 25;</code>
+     * @return \Temporal\Api\Batch\V1\BatchOperationDeleteNexusOperations|null
+     */
+    public function getDeleteNexusOperationsOperation()
+    {
+        return $this->readOneof(25);
+    }
+
+    public function hasDeleteNexusOperationsOperation()
+    {
+        return $this->hasOneof(25);
+    }
+
+    /**
+     * Generated from protobuf field <code>.temporal.api.batch.v1.BatchOperationDeleteNexusOperations delete_nexus_operations_operation = 25;</code>
+     * @param \Temporal\Api\Batch\V1\BatchOperationDeleteNexusOperations $var
+     * @return $this
+     */
+    public function setDeleteNexusOperationsOperation(\Temporal\Api\Batch\V1\BatchOperationDeleteNexusOperations|null $var)
+    {
+        $this->writeOneof(25, $var);
 
         return $this;
     }

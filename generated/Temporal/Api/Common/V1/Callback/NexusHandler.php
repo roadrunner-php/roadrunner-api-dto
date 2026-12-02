@@ -49,7 +49,7 @@ class NexusHandler extends \Google\Protobuf\Internal\Message
      * support attaching context data.)
      * There are restrictions on the maxium payload size a single callback can carry, as well as the
      * total sum of all source context payloads attached to an execution. See dynamic configuration:
-     * "callback.nexusHandler.sourceContext.maxSize", "callback.nexusHandler.sourceContext.aggregateMaxSize".
+     * "callback.nexusHandler.sourceContext.maxSize", "callback.totalMaxSizePerExecution".
      *
      * Generated from protobuf field <code>.temporal.api.common.v1.Payload source_context = 4;</code>
      */
@@ -73,7 +73,7 @@ class NexusHandler extends \Google\Protobuf\Internal\Message
      *           support attaching context data.)
      *           There are restrictions on the maxium payload size a single callback can carry, as well as the
      *           total sum of all source context payloads attached to an execution. See dynamic configuration:
-     *           "callback.nexusHandler.sourceContext.maxSize", "callback.nexusHandler.sourceContext.aggregateMaxSize".
+     *           "callback.nexusHandler.sourceContext.maxSize", "callback.totalMaxSizePerExecution".
      * }
      */
     public function __construct($data = NULL) {
@@ -166,7 +166,7 @@ class NexusHandler extends \Google\Protobuf\Internal\Message
      * support attaching context data.)
      * There are restrictions on the maxium payload size a single callback can carry, as well as the
      * total sum of all source context payloads attached to an execution. See dynamic configuration:
-     * "callback.nexusHandler.sourceContext.maxSize", "callback.nexusHandler.sourceContext.aggregateMaxSize".
+     * "callback.nexusHandler.sourceContext.maxSize", "callback.totalMaxSizePerExecution".
      *
      * Generated from protobuf field <code>.temporal.api.common.v1.Payload source_context = 4;</code>
      * @return \Temporal\Api\Common\V1\Payload|null
@@ -191,7 +191,7 @@ class NexusHandler extends \Google\Protobuf\Internal\Message
      * support attaching context data.)
      * There are restrictions on the maxium payload size a single callback can carry, as well as the
      * total sum of all source context payloads attached to an execution. See dynamic configuration:
-     * "callback.nexusHandler.sourceContext.maxSize", "callback.nexusHandler.sourceContext.aggregateMaxSize".
+     * "callback.nexusHandler.sourceContext.maxSize", "callback.totalMaxSizePerExecution".
      *
      * Generated from protobuf field <code>.temporal.api.common.v1.Payload source_context = 4;</code>
      * @param \Temporal\Api\Common\V1\Payload $var

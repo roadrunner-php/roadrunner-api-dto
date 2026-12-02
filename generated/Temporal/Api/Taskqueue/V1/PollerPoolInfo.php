@@ -18,7 +18,7 @@ class PollerPoolInfo extends \Google\Protobuf\Internal\Message
 {
     /**
      * Number of pollers this worker is targeting for this task queue and task type.
-     * 0 if unknown, such as a poller pool of fixed size.
+     * 0 if the SDK does not report a target.
      *
      * Generated from protobuf field <code>int32 target_pollers = 1;</code>
      */
@@ -32,7 +32,7 @@ class PollerPoolInfo extends \Google\Protobuf\Internal\Message
      *
      *     @type int $target_pollers
      *           Number of pollers this worker is targeting for this task queue and task type.
-     *           0 if unknown, such as a poller pool of fixed size.
+     *           0 if the SDK does not report a target.
      * }
      */
     public function __construct($data = NULL) {
@@ -42,7 +42,7 @@ class PollerPoolInfo extends \Google\Protobuf\Internal\Message
 
     /**
      * Number of pollers this worker is targeting for this task queue and task type.
-     * 0 if unknown, such as a poller pool of fixed size.
+     * 0 if the SDK does not report a target.
      *
      * Generated from protobuf field <code>int32 target_pollers = 1;</code>
      * @return int
@@ -54,7 +54,7 @@ class PollerPoolInfo extends \Google\Protobuf\Internal\Message
 
     /**
      * Number of pollers this worker is targeting for this task queue and task type.
-     * 0 if unknown, such as a poller pool of fixed size.
+     * 0 if the SDK does not report a target.
      *
      * Generated from protobuf field <code>int32 target_pollers = 1;</code>
      * @param int $var

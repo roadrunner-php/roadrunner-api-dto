@@ -83,6 +83,15 @@ class WorkflowTaskStartedEventAttributes extends \Google\Protobuf\Internal\Messa
      * @deprecated
      */
     protected $build_id_redirect_counter = 0;
+    /**
+     * Session info of this workflow as of this task start, so the server can rebuild it from history (for
+     * example on reset). Nil when the workflow is not bound to a worker.
+     * Used internally by the server; SDKs should not read or interpret this field.
+     * EXPERIMENTAL. Subject to redesign or removal.
+     *
+     * Generated from protobuf field <code>.temporal.api.session.v1.SessionInfo session_info = 10;</code>
+     */
+    protected $session_info = null;
 
     /**
      * Constructor.
@@ -121,6 +130,11 @@ class WorkflowTaskStartedEventAttributes extends \Google\Protobuf\Internal\Messa
      *           Used by server internally to properly reapply build ID redirects to an execution
      *           when rebuilding it from events.
      *           Deprecated. This field should be cleaned up when versioning-2 API is removed. [cleanup-experimental-wv]
+     *     @type \Temporal\Api\Session\V1\SessionInfo $session_info
+     *           Session info of this workflow as of this task start, so the server can rebuild it from history (for
+     *           example on reset). Nil when the workflow is not bound to a worker.
+     *           Used internally by the server; SDKs should not read or interpret this field.
+     *           EXPERIMENTAL. Subject to redesign or removal.
      * }
      */
     public function __construct($data = NULL) {
@@ -407,6 +421,47 @@ class WorkflowTaskStartedEventAttributes extends \Google\Protobuf\Internal\Messa
         @trigger_error('build_id_redirect_counter is deprecated.', E_USER_DEPRECATED);
         GPBUtil::checkInt64($var);
         $this->build_id_redirect_counter = $var;
+
+        return $this;
+    }
+
+    /**
+     * Session info of this workflow as of this task start, so the server can rebuild it from history (for
+     * example on reset). Nil when the workflow is not bound to a worker.
+     * Used internally by the server; SDKs should not read or interpret this field.
+     * EXPERIMENTAL. Subject to redesign or removal.
+     *
+     * Generated from protobuf field <code>.temporal.api.session.v1.SessionInfo session_info = 10;</code>
+     * @return \Temporal\Api\Session\V1\SessionInfo|null
+     */
+    public function getSessionInfo()
+    {
+        return $this->session_info;
+    }
+
+    public function hasSessionInfo()
+    {
+        return isset($this->session_info);
+    }
+
+    public function clearSessionInfo()
+    {
+        unset($this->session_info);
+    }
+
+    /**
+     * Session info of this workflow as of this task start, so the server can rebuild it from history (for
+     * example on reset). Nil when the workflow is not bound to a worker.
+     * Used internally by the server; SDKs should not read or interpret this field.
+     * EXPERIMENTAL. Subject to redesign or removal.
+     *
+     * Generated from protobuf field <code>.temporal.api.session.v1.SessionInfo session_info = 10;</code>
+     * @param \Temporal\Api\Session\V1\SessionInfo $var
+     * @return $this
+     */
+    public function setSessionInfo(\Temporal\Api\Session\V1\SessionInfo|null $var)
+    {
+        $this->session_info = $var;
 
         return $this;
     }

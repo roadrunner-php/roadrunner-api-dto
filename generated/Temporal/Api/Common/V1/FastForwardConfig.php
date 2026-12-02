@@ -38,6 +38,16 @@ class FastForwardConfig extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>.google.protobuf.Duration duration = 2;</code>
      */
     protected $duration = null;
+    /**
+     * By default, a fast-forward is confined to the current execution (including its chain of runs) and is not
+     * propagated to other transitively related executions (e.g. child workflows, or workflows started by a schedule).
+     * Set this to true to make the fast-forward target time apply to those related executions as well.
+     * Note that different executions may complete the fast-forward at different physical times, so poll the
+     * specific execution you are waiting on.
+     *
+     * Generated from protobuf field <code>bool enable_fast_forward_propagation = 3;</code>
+     */
+    protected $enable_fast_forward_propagation = false;
 
     /**
      * Constructor.
@@ -58,6 +68,12 @@ class FastForwardConfig extends \Google\Protobuf\Internal\Message
      *           to skip through to the end of the execution.
      *           If this duration exceeds the remaining execution timeout, time will not pass beyond the end
      *           of the execution, and the fast-forward won't have a chance to complete.
+     *     @type bool $enable_fast_forward_propagation
+     *           By default, a fast-forward is confined to the current execution (including its chain of runs) and is not
+     *           propagated to other transitively related executions (e.g. child workflows, or workflows started by a schedule).
+     *           Set this to true to make the fast-forward target time apply to those related executions as well.
+     *           Note that different executions may complete the fast-forward at different physical times, so poll the
+     *           specific execution you are waiting on.
      * }
      */
     public function __construct($data = NULL) {
@@ -140,6 +156,39 @@ class FastForwardConfig extends \Google\Protobuf\Internal\Message
     public function setDuration(\Google\Protobuf\Duration|null $var)
     {
         $this->duration = $var;
+
+        return $this;
+    }
+
+    /**
+     * By default, a fast-forward is confined to the current execution (including its chain of runs) and is not
+     * propagated to other transitively related executions (e.g. child workflows, or workflows started by a schedule).
+     * Set this to true to make the fast-forward target time apply to those related executions as well.
+     * Note that different executions may complete the fast-forward at different physical times, so poll the
+     * specific execution you are waiting on.
+     *
+     * Generated from protobuf field <code>bool enable_fast_forward_propagation = 3;</code>
+     * @return bool
+     */
+    public function getEnableFastForwardPropagation()
+    {
+        return $this->enable_fast_forward_propagation;
+    }
+
+    /**
+     * By default, a fast-forward is confined to the current execution (including its chain of runs) and is not
+     * propagated to other transitively related executions (e.g. child workflows, or workflows started by a schedule).
+     * Set this to true to make the fast-forward target time apply to those related executions as well.
+     * Note that different executions may complete the fast-forward at different physical times, so poll the
+     * specific execution you are waiting on.
+     *
+     * Generated from protobuf field <code>bool enable_fast_forward_propagation = 3;</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setEnableFastForwardPropagation(bool $var)
+    {
+        $this->enable_fast_forward_propagation = $var;
 
         return $this;
     }

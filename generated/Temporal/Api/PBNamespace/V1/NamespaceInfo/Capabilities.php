@@ -122,6 +122,12 @@ class Capabilities extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>bool standalone_activity_operator_commands = 17;</code>
      */
     protected $standalone_activity_operator_commands = false;
+    /**
+     * True if the namespace supports batch operations on standalone Nexus operations.
+     *
+     * Generated from protobuf field <code>bool standalone_nexus_operation_batch_operations = 18;</code>
+     */
+    protected $standalone_nexus_operation_batch_operations = false;
 
     /**
      * Constructor.
@@ -167,6 +173,8 @@ class Capabilities extends \Google\Protobuf\Internal\Message
      *           True if the namespace supports batch operations for standalone activities.
      *     @type bool $standalone_activity_operator_commands
      *           True if the namespace supports standalone activity operator commands.
+     *     @type bool $standalone_nexus_operation_batch_operations
+     *           True if the namespace supports batch operations on standalone Nexus operations.
      * }
      */
     public function __construct($data = NULL) {
@@ -603,6 +611,31 @@ class Capabilities extends \Google\Protobuf\Internal\Message
     public function setStandaloneActivityOperatorCommands(bool $var)
     {
         $this->standalone_activity_operator_commands = $var;
+
+        return $this;
+    }
+
+    /**
+     * True if the namespace supports batch operations on standalone Nexus operations.
+     *
+     * Generated from protobuf field <code>bool standalone_nexus_operation_batch_operations = 18;</code>
+     * @return bool
+     */
+    public function getStandaloneNexusOperationBatchOperations()
+    {
+        return $this->standalone_nexus_operation_batch_operations;
+    }
+
+    /**
+     * True if the namespace supports batch operations on standalone Nexus operations.
+     *
+     * Generated from protobuf field <code>bool standalone_nexus_operation_batch_operations = 18;</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setStandaloneNexusOperationBatchOperations(bool $var)
+    {
+        $this->standalone_nexus_operation_batch_operations = $var;
 
         return $this;
     }

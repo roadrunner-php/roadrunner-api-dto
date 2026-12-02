@@ -40,6 +40,7 @@ class PollActivityTaskQueueRequest extends \Google\Protobuf\Internal\Message
     /**
      * A unique key for this worker instance, used for tracking worker lifecycle.
      * This is guaranteed to be unique, whereas identity is not guaranteed to be unique.
+     * A multi-session worker's sticky queue is named after it (see WorkerSessionOptions).
      *
      * Generated from protobuf field <code>string worker_instance_key = 8;</code>
      */
@@ -76,6 +77,15 @@ class PollActivityTaskQueueRequest extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>.temporal.api.taskqueue.v1.PollerPoolInfo poller_pool_info = 11;</code>
      */
     protected $poller_pool_info = null;
+    /**
+     * EXPERIMENTAL. Subject to redesign or removal. The worker's session options.
+     * A single-session worker sends them on sticky polls only; a multi-session
+     * worker sends them on normal and sticky polls. Unset for a worker without
+     * sessions.
+     *
+     * Generated from protobuf field <code>.temporal.api.session.v1.WorkerSessionOptions session_options = 13;</code>
+     */
+    protected $session_options = null;
 
     /**
      * Constructor.
@@ -95,6 +105,7 @@ class PollActivityTaskQueueRequest extends \Google\Protobuf\Internal\Message
      *     @type string $worker_instance_key
      *           A unique key for this worker instance, used for tracking worker lifecycle.
      *           This is guaranteed to be unique, whereas identity is not guaranteed to be unique.
+     *           A multi-session worker's sticky queue is named after it (see WorkerSessionOptions).
      *     @type string $worker_control_task_queue
      *           A dedicated per-worker Nexus task queue on which the server sends control
      *           tasks (e.g. activity cancellation) to this specific worker instance.
@@ -107,6 +118,11 @@ class PollActivityTaskQueueRequest extends \Google\Protobuf\Internal\Message
      *           Worker deployment options that user has set in the worker.
      *     @type \Temporal\Api\Taskqueue\V1\PollerPoolInfo $poller_pool_info
      *           Worker-reported poller pool state. Optional.
+     *     @type \Temporal\Api\Session\V1\WorkerSessionOptions $session_options
+     *           EXPERIMENTAL. Subject to redesign or removal. The worker's session options.
+     *           A single-session worker sends them on sticky polls only; a multi-session
+     *           worker sends them on normal and sticky polls. Unset for a worker without
+     *           sessions.
      * }
      */
     public function __construct($data = NULL) {
@@ -228,6 +244,7 @@ class PollActivityTaskQueueRequest extends \Google\Protobuf\Internal\Message
     /**
      * A unique key for this worker instance, used for tracking worker lifecycle.
      * This is guaranteed to be unique, whereas identity is not guaranteed to be unique.
+     * A multi-session worker's sticky queue is named after it (see WorkerSessionOptions).
      *
      * Generated from protobuf field <code>string worker_instance_key = 8;</code>
      * @return string
@@ -240,6 +257,7 @@ class PollActivityTaskQueueRequest extends \Google\Protobuf\Internal\Message
     /**
      * A unique key for this worker instance, used for tracking worker lifecycle.
      * This is guaranteed to be unique, whereas identity is not guaranteed to be unique.
+     * A multi-session worker's sticky queue is named after it (see WorkerSessionOptions).
      *
      * Generated from protobuf field <code>string worker_instance_key = 8;</code>
      * @param string $var
@@ -427,6 +445,47 @@ class PollActivityTaskQueueRequest extends \Google\Protobuf\Internal\Message
     public function setPollerPoolInfo(\Temporal\Api\Taskqueue\V1\PollerPoolInfo|null $var)
     {
         $this->poller_pool_info = $var;
+
+        return $this;
+    }
+
+    /**
+     * EXPERIMENTAL. Subject to redesign or removal. The worker's session options.
+     * A single-session worker sends them on sticky polls only; a multi-session
+     * worker sends them on normal and sticky polls. Unset for a worker without
+     * sessions.
+     *
+     * Generated from protobuf field <code>.temporal.api.session.v1.WorkerSessionOptions session_options = 13;</code>
+     * @return \Temporal\Api\Session\V1\WorkerSessionOptions|null
+     */
+    public function getSessionOptions()
+    {
+        return $this->session_options;
+    }
+
+    public function hasSessionOptions()
+    {
+        return isset($this->session_options);
+    }
+
+    public function clearSessionOptions()
+    {
+        unset($this->session_options);
+    }
+
+    /**
+     * EXPERIMENTAL. Subject to redesign or removal. The worker's session options.
+     * A single-session worker sends them on sticky polls only; a multi-session
+     * worker sends them on normal and sticky polls. Unset for a worker without
+     * sessions.
+     *
+     * Generated from protobuf field <code>.temporal.api.session.v1.WorkerSessionOptions session_options = 13;</code>
+     * @param \Temporal\Api\Session\V1\WorkerSessionOptions $var
+     * @return $this
+     */
+    public function setSessionOptions(\Temporal\Api\Session\V1\WorkerSessionOptions|null $var)
+    {
+        $this->session_options = $var;
 
         return $this;
     }

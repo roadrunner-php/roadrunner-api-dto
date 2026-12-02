@@ -151,6 +151,14 @@ class WorkerHeartbeat extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>.temporal.api.worker.v1.EnvironmentInfo environment = 25;</code>
      */
     protected $environment = null;
+    /**
+     * The worker's session options, as sent on its polls. Lets the server recognize a multi-session worker that has
+     * stopped, so it can move the workflows bound to it to other workers. Unset for a worker without sessions.
+     * Not used in the case of single-session workers.
+     *
+     * Generated from protobuf field <code>.temporal.api.session.v1.WorkerSessionOptions session_options = 26;</code>
+     */
+    protected $session_options = null;
 
     /**
      * Constructor.
@@ -201,6 +209,10 @@ class WorkerHeartbeat extends \Google\Protobuf\Internal\Message
      *           Storage drivers in use by this SDK.
      *     @type \Temporal\Api\Worker\V1\EnvironmentInfo $environment
      *           Information about the environment this SDK is running in.
+     *     @type \Temporal\Api\Session\V1\WorkerSessionOptions $session_options
+     *           The worker's session options, as sent on its polls. Lets the server recognize a multi-session worker that has
+     *           stopped, so it can move the workflows bound to it to other workers. Unset for a worker without sessions.
+     *           Not used in the case of single-session workers.
      * }
      */
     public function __construct($data = NULL) {
@@ -944,6 +956,45 @@ class WorkerHeartbeat extends \Google\Protobuf\Internal\Message
     public function setEnvironment(\Temporal\Api\Worker\V1\EnvironmentInfo|null $var)
     {
         $this->environment = $var;
+
+        return $this;
+    }
+
+    /**
+     * The worker's session options, as sent on its polls. Lets the server recognize a multi-session worker that has
+     * stopped, so it can move the workflows bound to it to other workers. Unset for a worker without sessions.
+     * Not used in the case of single-session workers.
+     *
+     * Generated from protobuf field <code>.temporal.api.session.v1.WorkerSessionOptions session_options = 26;</code>
+     * @return \Temporal\Api\Session\V1\WorkerSessionOptions|null
+     */
+    public function getSessionOptions()
+    {
+        return $this->session_options;
+    }
+
+    public function hasSessionOptions()
+    {
+        return isset($this->session_options);
+    }
+
+    public function clearSessionOptions()
+    {
+        unset($this->session_options);
+    }
+
+    /**
+     * The worker's session options, as sent on its polls. Lets the server recognize a multi-session worker that has
+     * stopped, so it can move the workflows bound to it to other workers. Unset for a worker without sessions.
+     * Not used in the case of single-session workers.
+     *
+     * Generated from protobuf field <code>.temporal.api.session.v1.WorkerSessionOptions session_options = 26;</code>
+     * @param \Temporal\Api\Session\V1\WorkerSessionOptions $var
+     * @return $this
+     */
+    public function setSessionOptions(\Temporal\Api\Session\V1\WorkerSessionOptions|null $var)
+    {
+        $this->session_options = $var;
 
         return $this;
     }
