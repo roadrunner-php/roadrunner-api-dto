@@ -25,6 +25,8 @@ class WorkerCommandResult extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type \Temporal\Api\Worker\V1\CancelActivityResult $cancel_activity
+     *     @type \Temporal\Api\Worker\V1\WorkflowHeartbeatNotificationResult $workflow_heartbeat_notification
+     *           Experimental. Result of a Workflow heartbeat notification.
      * }
      */
     public function __construct($data = NULL) {
@@ -54,6 +56,36 @@ class WorkerCommandResult extends \Google\Protobuf\Internal\Message
     public function setCancelActivity(\Temporal\Api\Worker\V1\CancelActivityResult|null $var)
     {
         $this->writeOneof(1, $var);
+
+        return $this;
+    }
+
+    /**
+     * Experimental. Result of a Workflow heartbeat notification.
+     *
+     * Generated from protobuf field <code>.temporal.api.worker.v1.WorkflowHeartbeatNotificationResult workflow_heartbeat_notification = 2;</code>
+     * @return \Temporal\Api\Worker\V1\WorkflowHeartbeatNotificationResult|null
+     */
+    public function getWorkflowHeartbeatNotification()
+    {
+        return $this->readOneof(2);
+    }
+
+    public function hasWorkflowHeartbeatNotification()
+    {
+        return $this->hasOneof(2);
+    }
+
+    /**
+     * Experimental. Result of a Workflow heartbeat notification.
+     *
+     * Generated from protobuf field <code>.temporal.api.worker.v1.WorkflowHeartbeatNotificationResult workflow_heartbeat_notification = 2;</code>
+     * @param \Temporal\Api\Worker\V1\WorkflowHeartbeatNotificationResult $var
+     * @return $this
+     */
+    public function setWorkflowHeartbeatNotification(\Temporal\Api\Worker\V1\WorkflowHeartbeatNotificationResult|null $var)
+    {
+        $this->writeOneof(2, $var);
 
         return $this;
     }

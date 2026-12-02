@@ -21,13 +21,11 @@ class UpdateWorkflowExecutionOptionsResponse extends \Google\Protobuf\Internal\M
      */
     protected $workflow_execution_options = null;
     /**
-     * Experimental.
-     * The Workflow Execution time when the options were updated. When time skipping is
-     * enabled, this is the workflow's virtual time rather than wall-clock time.
-     * This timestamp cannot be used for time-skipping fast-forward verification,
+     * Deprecated. Not populated by the server; for time-skipping fast-forward verification,
      * use `fast_forward_id` in `PollWorkflowExecutionTimeSkippingRequest` instead.
      *
-     * Generated from protobuf field <code>.google.protobuf.Timestamp update_time = 2;</code>
+     * Generated from protobuf field <code>.google.protobuf.Timestamp update_time = 2 [deprecated = true];</code>
+     * @deprecated
      */
     protected $update_time = null;
 
@@ -40,10 +38,7 @@ class UpdateWorkflowExecutionOptionsResponse extends \Google\Protobuf\Internal\M
      *     @type \Temporal\Api\Workflow\V1\WorkflowExecutionOptions $workflow_execution_options
      *           Workflow Execution options after update.
      *     @type \Google\Protobuf\Timestamp $update_time
-     *           Experimental.
-     *           The Workflow Execution time when the options were updated. When time skipping is
-     *           enabled, this is the workflow's virtual time rather than wall-clock time.
-     *           This timestamp cannot be used for time-skipping fast-forward verification,
+     *           Deprecated. Not populated by the server; for time-skipping fast-forward verification,
      *           use `fast_forward_id` in `PollWorkflowExecutionTimeSkippingRequest` instead.
      * }
      */
@@ -88,43 +83,47 @@ class UpdateWorkflowExecutionOptionsResponse extends \Google\Protobuf\Internal\M
     }
 
     /**
-     * Experimental.
-     * The Workflow Execution time when the options were updated. When time skipping is
-     * enabled, this is the workflow's virtual time rather than wall-clock time.
-     * This timestamp cannot be used for time-skipping fast-forward verification,
+     * Deprecated. Not populated by the server; for time-skipping fast-forward verification,
      * use `fast_forward_id` in `PollWorkflowExecutionTimeSkippingRequest` instead.
      *
-     * Generated from protobuf field <code>.google.protobuf.Timestamp update_time = 2;</code>
+     * Generated from protobuf field <code>.google.protobuf.Timestamp update_time = 2 [deprecated = true];</code>
      * @return \Google\Protobuf\Timestamp|null
+     * @deprecated
      */
     public function getUpdateTime()
     {
+        if (isset($this->update_time)) {
+            @trigger_error('update_time is deprecated.', E_USER_DEPRECATED);
+        }
         return $this->update_time;
     }
 
     public function hasUpdateTime()
     {
+        if (isset($this->update_time)) {
+            @trigger_error('update_time is deprecated.', E_USER_DEPRECATED);
+        }
         return isset($this->update_time);
     }
 
     public function clearUpdateTime()
     {
+        @trigger_error('update_time is deprecated.', E_USER_DEPRECATED);
         unset($this->update_time);
     }
 
     /**
-     * Experimental.
-     * The Workflow Execution time when the options were updated. When time skipping is
-     * enabled, this is the workflow's virtual time rather than wall-clock time.
-     * This timestamp cannot be used for time-skipping fast-forward verification,
+     * Deprecated. Not populated by the server; for time-skipping fast-forward verification,
      * use `fast_forward_id` in `PollWorkflowExecutionTimeSkippingRequest` instead.
      *
-     * Generated from protobuf field <code>.google.protobuf.Timestamp update_time = 2;</code>
+     * Generated from protobuf field <code>.google.protobuf.Timestamp update_time = 2 [deprecated = true];</code>
      * @param \Google\Protobuf\Timestamp $var
      * @return $this
+     * @deprecated
      */
     public function setUpdateTime(\Google\Protobuf\Timestamp|null $var)
     {
+        @trigger_error('update_time is deprecated.', E_USER_DEPRECATED);
         $this->update_time = $var;
 
         return $this;

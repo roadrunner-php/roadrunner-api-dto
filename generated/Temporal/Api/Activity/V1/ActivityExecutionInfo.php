@@ -102,7 +102,7 @@ class ActivityExecutionInfo extends \Google\Protobuf\Internal\Message
      */
     protected $last_heartbeat_time = null;
     /**
-     * Time the last attempt was started.
+     * Time the current attempt started, or the final attempt if the activity has closed; unset while waiting for a retry.
      *
      * Generated from protobuf field <code>.google.protobuf.Timestamp last_started_time = 14;</code>
      */
@@ -335,7 +335,7 @@ class ActivityExecutionInfo extends \Google\Protobuf\Internal\Message
      *     @type \Google\Protobuf\Timestamp $last_heartbeat_time
      *           Time the last heartbeat was recorded.
      *     @type \Google\Protobuf\Timestamp $last_started_time
-     *           Time the last attempt was started.
+     *           Time the current attempt started, or the final attempt if the activity has closed; unset while waiting for a retry.
      *     @type int $attempt
      *           The attempt this activity is currently on. Incremented each time a new attempt is scheduled.
      *     @type \Google\Protobuf\Duration $execution_duration
@@ -840,7 +840,7 @@ class ActivityExecutionInfo extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Time the last attempt was started.
+     * Time the current attempt started, or the final attempt if the activity has closed; unset while waiting for a retry.
      *
      * Generated from protobuf field <code>.google.protobuf.Timestamp last_started_time = 14;</code>
      * @return \Google\Protobuf\Timestamp|null
@@ -861,7 +861,7 @@ class ActivityExecutionInfo extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Time the last attempt was started.
+     * Time the current attempt started, or the final attempt if the activity has closed; unset while waiting for a retry.
      *
      * Generated from protobuf field <code>.google.protobuf.Timestamp last_started_time = 14;</code>
      * @param \Google\Protobuf\Timestamp $var

@@ -337,6 +337,16 @@ class WorkflowExecutionStartedEventAttributes extends \Google\Protobuf\Internal\
      * Generated from protobuf field <code>.temporal.api.nexus.v1.PropagatedSerializationContext propagated_nexus_serialization_context = 44;</code>
      */
     protected $propagated_nexus_serialization_context = null;
+    /**
+     * Session info this run inherited from the previous run (continue-as-new or retry), so the server
+     * can rebuild it from history. Nil when the previous run was not bound or this run is on a different
+     * task queue. Child workflows never inherit it.
+     * Used internally by the server; SDKs should not read or interpret this field.
+     * EXPERIMENTAL. Subject to redesign or removal.
+     *
+     * Generated from protobuf field <code>.temporal.api.session.v1.SessionInfo inherited_session_info = 45;</code>
+     */
+    protected $inherited_session_info = null;
 
     /**
      * Constructor.
@@ -505,6 +515,12 @@ class WorkflowExecutionStartedEventAttributes extends \Google\Protobuf\Internal\
      *           if no time skipping has occurred or there is no previous run.
      *     @type \Temporal\Api\Nexus\V1\PropagatedSerializationContext $propagated_nexus_serialization_context
      *           Serialization context propagated from the Nexus caller that started this workflow.
+     *     @type \Temporal\Api\Session\V1\SessionInfo $inherited_session_info
+     *           Session info this run inherited from the previous run (continue-as-new or retry), so the server
+     *           can rebuild it from history. Nil when the previous run was not bound or this run is on a different
+     *           task queue. Child workflows never inherit it.
+     *           Used internally by the server; SDKs should not read or interpret this field.
+     *           EXPERIMENTAL. Subject to redesign or removal.
      * }
      */
     public function __construct($data = NULL) {
@@ -1987,6 +2003,49 @@ class WorkflowExecutionStartedEventAttributes extends \Google\Protobuf\Internal\
     public function setPropagatedNexusSerializationContext(\Temporal\Api\Nexus\V1\PropagatedSerializationContext|null $var)
     {
         $this->propagated_nexus_serialization_context = $var;
+
+        return $this;
+    }
+
+    /**
+     * Session info this run inherited from the previous run (continue-as-new or retry), so the server
+     * can rebuild it from history. Nil when the previous run was not bound or this run is on a different
+     * task queue. Child workflows never inherit it.
+     * Used internally by the server; SDKs should not read or interpret this field.
+     * EXPERIMENTAL. Subject to redesign or removal.
+     *
+     * Generated from protobuf field <code>.temporal.api.session.v1.SessionInfo inherited_session_info = 45;</code>
+     * @return \Temporal\Api\Session\V1\SessionInfo|null
+     */
+    public function getInheritedSessionInfo()
+    {
+        return $this->inherited_session_info;
+    }
+
+    public function hasInheritedSessionInfo()
+    {
+        return isset($this->inherited_session_info);
+    }
+
+    public function clearInheritedSessionInfo()
+    {
+        unset($this->inherited_session_info);
+    }
+
+    /**
+     * Session info this run inherited from the previous run (continue-as-new or retry), so the server
+     * can rebuild it from history. Nil when the previous run was not bound or this run is on a different
+     * task queue. Child workflows never inherit it.
+     * Used internally by the server; SDKs should not read or interpret this field.
+     * EXPERIMENTAL. Subject to redesign or removal.
+     *
+     * Generated from protobuf field <code>.temporal.api.session.v1.SessionInfo inherited_session_info = 45;</code>
+     * @param \Temporal\Api\Session\V1\SessionInfo $var
+     * @return $this
+     */
+    public function setInheritedSessionInfo(\Temporal\Api\Session\V1\SessionInfo|null $var)
+    {
+        $this->inherited_session_info = $var;
 
         return $this;
     }

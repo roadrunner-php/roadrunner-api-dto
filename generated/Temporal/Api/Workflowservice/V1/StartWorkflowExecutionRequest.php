@@ -208,6 +208,20 @@ class StartWorkflowExecutionRequest extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>.temporal.api.common.v1.TimeSkippingStatePropagation time_skipping_state_propagation = 31;</code>
      */
     protected $time_skipping_state_propagation = null;
+    /**
+     * Experimental. A dedicated per-worker Nexus task queue for control tasks sent to
+     * the worker processing the eager Workflow Task. Used only when eager execution is accepted.
+     *
+     * Generated from protobuf field <code>string eager_worker_control_task_queue = 32;</code>
+     */
+    protected $eager_worker_control_task_queue = '';
+    /**
+     * Experimental. SDK capabilities of the worker processing the eager Workflow Task.
+     * Used only when eager execution is accepted.
+     *
+     * Generated from protobuf field <code>.temporal.api.workflowservice.v1.StartWorkflowExecutionRequest.Capabilities eager_worker_capabilities = 33;</code>
+     */
+    protected $eager_worker_capabilities = null;
 
     /**
      * Constructor.
@@ -293,6 +307,12 @@ class StartWorkflowExecutionRequest extends \Google\Protobuf\Internal\Message
      *           Time-skipping state propagated by the execution that started this workflow.
      *           This field is intended for use by the Temporal server, for example when a schedule
      *           starts a workflow, and is not intended to be set by external clients.
+     *     @type string $eager_worker_control_task_queue
+     *           Experimental. A dedicated per-worker Nexus task queue for control tasks sent to
+     *           the worker processing the eager Workflow Task. Used only when eager execution is accepted.
+     *     @type \Temporal\Api\Workflowservice\V1\StartWorkflowExecutionRequest\Capabilities $eager_worker_capabilities
+     *           Experimental. SDK capabilities of the worker processing the eager Workflow Task.
+     *           Used only when eager execution is accepted.
      * }
      */
     public function __construct($data = NULL) {
@@ -1306,6 +1326,71 @@ class StartWorkflowExecutionRequest extends \Google\Protobuf\Internal\Message
     public function setTimeSkippingStatePropagation(\Temporal\Api\Common\V1\TimeSkippingStatePropagation|null $var)
     {
         $this->time_skipping_state_propagation = $var;
+
+        return $this;
+    }
+
+    /**
+     * Experimental. A dedicated per-worker Nexus task queue for control tasks sent to
+     * the worker processing the eager Workflow Task. Used only when eager execution is accepted.
+     *
+     * Generated from protobuf field <code>string eager_worker_control_task_queue = 32;</code>
+     * @return string
+     */
+    public function getEagerWorkerControlTaskQueue()
+    {
+        return $this->eager_worker_control_task_queue;
+    }
+
+    /**
+     * Experimental. A dedicated per-worker Nexus task queue for control tasks sent to
+     * the worker processing the eager Workflow Task. Used only when eager execution is accepted.
+     *
+     * Generated from protobuf field <code>string eager_worker_control_task_queue = 32;</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setEagerWorkerControlTaskQueue(string $var)
+    {
+        GPBUtil::checkString($var, true);
+        $this->eager_worker_control_task_queue = $var;
+
+        return $this;
+    }
+
+    /**
+     * Experimental. SDK capabilities of the worker processing the eager Workflow Task.
+     * Used only when eager execution is accepted.
+     *
+     * Generated from protobuf field <code>.temporal.api.workflowservice.v1.StartWorkflowExecutionRequest.Capabilities eager_worker_capabilities = 33;</code>
+     * @return \Temporal\Api\Workflowservice\V1\StartWorkflowExecutionRequest\Capabilities|null
+     */
+    public function getEagerWorkerCapabilities()
+    {
+        return $this->eager_worker_capabilities;
+    }
+
+    public function hasEagerWorkerCapabilities()
+    {
+        return isset($this->eager_worker_capabilities);
+    }
+
+    public function clearEagerWorkerCapabilities()
+    {
+        unset($this->eager_worker_capabilities);
+    }
+
+    /**
+     * Experimental. SDK capabilities of the worker processing the eager Workflow Task.
+     * Used only when eager execution is accepted.
+     *
+     * Generated from protobuf field <code>.temporal.api.workflowservice.v1.StartWorkflowExecutionRequest.Capabilities eager_worker_capabilities = 33;</code>
+     * @param \Temporal\Api\Workflowservice\V1\StartWorkflowExecutionRequest\Capabilities $var
+     * @return $this
+     */
+    public function setEagerWorkerCapabilities(\Temporal\Api\Workflowservice\V1\StartWorkflowExecutionRequest\Capabilities|null $var)
+    {
+        $this->eager_worker_capabilities = $var;
 
         return $this;
     }
