@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.4.0](https://github.com/roadrunner-php/roadrunner-api-dto/compare/v2.3.0...v2.4.0) (2026-12-02)
+
+
+### Features
+
+* update API to 6.1.0 ([#51](https://github.com/roadrunner-php/roadrunner-api-dto/issues/51)) ([bc537f1](https://github.com/roadrunner-php/roadrunner-api-dto/commit/bc537f129cc93a4ee7be606aaf74c81109ee3916))
+
 ## [2.3.0](https://github.com/roadrunner-php/roadrunner-api-dto/compare/v2.2.0...v2.3.0) (2026-11-14)
 
 
