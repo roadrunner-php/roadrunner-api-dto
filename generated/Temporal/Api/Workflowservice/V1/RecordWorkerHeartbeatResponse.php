@@ -14,6 +14,17 @@ use Google\Protobuf\RepeatedField;
  */
 class RecordWorkerHeartbeatResponse extends \Google\Protobuf\Internal\Message
 {
+    /**
+     * Generated from protobuf field <code>.temporal.api.enums.v1.WorkerHeartbeatStatus status = 1;</code>
+     */
+    protected $status = 0;
+    /**
+     * On ACCEPTED, the token acknowledges the originating request's version.
+     * The SDK sends it back as HeartbeatVersion.last_ack_token on its next request.
+     *
+     * Generated from protobuf field <code>bytes ack_token = 2;</code>
+     */
+    protected $ack_token = '';
 
     /**
      * Constructor.
@@ -21,11 +32,65 @@ class RecordWorkerHeartbeatResponse extends \Google\Protobuf\Internal\Message
      * @param array $data {
      *     Optional. Data for populating the Message object.
      *
+     *     @type int $status
+     *     @type string $ack_token
+     *           On ACCEPTED, the token acknowledges the originating request's version.
+     *           The SDK sends it back as HeartbeatVersion.last_ack_token on its next request.
      * }
      */
     public function __construct($data = NULL) {
         \GPBMetadata\Temporal\Api\Workflowservice\V1\RequestResponse::initOnce();
         parent::__construct($data);
+    }
+
+    /**
+     * Generated from protobuf field <code>.temporal.api.enums.v1.WorkerHeartbeatStatus status = 1;</code>
+     * @return int one of the values in {@see \Temporal\Api\Enums\V1\WorkerHeartbeatStatus}
+     */
+    public function getStatus()
+    {
+        return $this->status;
+    }
+
+    /**
+     * Generated from protobuf field <code>.temporal.api.enums.v1.WorkerHeartbeatStatus status = 1;</code>
+     * @param int $var one of the values in {@see \Temporal\Api\Enums\V1\WorkerHeartbeatStatus}
+     * @return $this
+     */
+    public function setStatus(int $var)
+    {
+        GPBUtil::checkEnum($var, \Temporal\Api\Enums\V1\WorkerHeartbeatStatus::class);
+        $this->status = $var;
+
+        return $this;
+    }
+
+    /**
+     * On ACCEPTED, the token acknowledges the originating request's version.
+     * The SDK sends it back as HeartbeatVersion.last_ack_token on its next request.
+     *
+     * Generated from protobuf field <code>bytes ack_token = 2;</code>
+     * @return string
+     */
+    public function getAckToken()
+    {
+        return $this->ack_token;
+    }
+
+    /**
+     * On ACCEPTED, the token acknowledges the originating request's version.
+     * The SDK sends it back as HeartbeatVersion.last_ack_token on its next request.
+     *
+     * Generated from protobuf field <code>bytes ack_token = 2;</code>
+     * @param string $var
+     * @return $this
+     */
+    public function setAckToken(string $var)
+    {
+        GPBUtil::checkString($var, false);
+        $this->ack_token = $var;
+
+        return $this;
     }
 
 }

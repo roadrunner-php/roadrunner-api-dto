@@ -59,6 +59,14 @@ class DescribeTaskQueueResponse extends \Google\Protobuf\Internal\Message
      */
     protected $effective_rate_limit = null;
     /**
+     * Whether fairness is in effect for dispatching tasks on this task queue, as reported by
+     * the root partition. When false, fairness keys and weights set on tasks do not affect
+     * dispatch order.
+     *
+     * Generated from protobuf field <code>bool fairness_enabled = 9;</code>
+     */
+    protected $fairness_enabled = false;
+    /**
      * Deprecated.
      * Status of the task queue. Only populated when `include_task_queue_status` is set to true in the request.
      *
@@ -104,6 +112,10 @@ class DescribeTaskQueueResponse extends \Google\Protobuf\Internal\Message
      *     @type \Temporal\Api\Taskqueue\V1\TaskQueueConfig $config
      *           Only populated if report_task_queue_config is set to true.
      *     @type \Temporal\Api\Workflowservice\V1\DescribeTaskQueueResponse\EffectiveRateLimit $effective_rate_limit
+     *     @type bool $fairness_enabled
+     *           Whether fairness is in effect for dispatching tasks on this task queue, as reported by
+     *           the root partition. When false, fairness keys and weights set on tasks do not affect
+     *           dispatch order.
      *     @type \Temporal\Api\Taskqueue\V1\TaskQueueStatus $task_queue_status
      *           Deprecated.
      *           Status of the task queue. Only populated when `include_task_queue_status` is set to true in the request.
@@ -322,6 +334,35 @@ class DescribeTaskQueueResponse extends \Google\Protobuf\Internal\Message
     public function setEffectiveRateLimit(\Temporal\Api\Workflowservice\V1\DescribeTaskQueueResponse\EffectiveRateLimit|null $var)
     {
         $this->effective_rate_limit = $var;
+
+        return $this;
+    }
+
+    /**
+     * Whether fairness is in effect for dispatching tasks on this task queue, as reported by
+     * the root partition. When false, fairness keys and weights set on tasks do not affect
+     * dispatch order.
+     *
+     * Generated from protobuf field <code>bool fairness_enabled = 9;</code>
+     * @return bool
+     */
+    public function getFairnessEnabled()
+    {
+        return $this->fairness_enabled;
+    }
+
+    /**
+     * Whether fairness is in effect for dispatching tasks on this task queue, as reported by
+     * the root partition. When false, fairness keys and weights set on tasks do not affect
+     * dispatch order.
+     *
+     * Generated from protobuf field <code>bool fairness_enabled = 9;</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setFairnessEnabled(bool $var)
+    {
+        $this->fairness_enabled = $var;
 
         return $this;
     }

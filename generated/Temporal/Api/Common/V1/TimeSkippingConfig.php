@@ -12,18 +12,38 @@ use Google\Protobuf\RepeatedField;
 /**
  * The configuration for time skipping of an execution.
  * When time skipping is enabled, virtual time advances automatically whenever there is no in-flight work.
- * Options like fast_forward, disable_propagation, and max_session_skip_count are provided for granular
+ * Options like fast_forward_config, disable_propagation, and max_session_skip_count are provided for granular
  * control of the execution's time skipping behavior. See each field's comment for a detailed explanation.
- * An example of workflows with time skipping:
+ * Time skipping is automatic and per-execution.
+ * Automatic: when enabled, time skipping advances virtual time to the next upcoming time point in the
+ * execution while the execution is idle. Time does not skip while there is pending in-flight work.
+ * A fast-forward target is also subject to automatic time-skipping rules: it does not force the clock to
+ * advance past in-flight work. It only provides a target time to skip to when possible. Once the target
+ * is reached, time skipping is disabled entirely for that execution.
+ * Currently unsupported: forceful manual time skipping that directly advances virtual time by a specified
+ * duration while work is in flight.
+ * Per-execution: executions have isolated virtual clocks and time-skipping progress.
+ * Holding time skipping for one execution does not hold time skipping for another, and advancing
+ * one execution's clock does not advance another's.
+ * For workflows, an execution is a chain of runs including retries, cron, and continue-as-new;
+ * those runs share the execution's virtual clock.
+ * Transitively related executions (e.g. child workflows or workflows started by a schedule) inherit the
+ * starting execution's virtual time as their start time, then advance independently.
+ * Examples of executions with time skipping:
  * For workflows, an execution is a chain of runs including retries, cron, and continue-as-new.
  * In-flight work includes activities, child workflows, Nexus operations, signal/cancel external workflow operations, etc.
  * User timers are not classified as in-flight work and will be skipped over; the virtual clock may also skip to the
  * time point of the registered fast-forward when there is no in-flight work.
  * Whenever time is skipped, the skip count is incremented by one; max_session_skip_count bounds the number of skips allowed within a single time-skipping session.
  * For child workflows, by default, if the parent execution is skipping time, the child execution will also skip time,
- * but a parent's fast_forward won't affect its child's execution. A flag is provided to disable propagation of the
- * "enabled" flag to child workflows; regardless of that flag, a child workflow inherits the virtual time from the
- * parent execution as its start time.
+ * but a parent's fast-forward target only propagates to its child's execution if enable_fast_forward_propagation is set.
+ * The `disable_propagation` flag is provided to disable propagation of the "enabled" flag to child workflows; regardless of that flag,
+ * a child workflow inherits the virtual time from the parent execution as its start time.
+ * For schedules, in-flight work includes running workflows started by the schedule when the overlap
+ * policy is not ALLOW_ALL, active backfills, etc. Configure fast_forward_config to set a time bound for
+ * a schedule's time skipping, so that a recurring schedule does not keep skipping to future actions indefinitely.
+ * Workflows started by the schedule inherit the schedule's current virtual time as their start time,
+ * then advance independently.
  * Experimental. Might change in the future.
  *
  * Generated from protobuf message <code>temporal.api.common.v1.TimeSkippingConfig</code>
@@ -31,7 +51,7 @@ use Google\Protobuf\RepeatedField;
 class TimeSkippingConfig extends \Google\Protobuf\Internal\Message
 {
     /**
-     * Enables or disables time skipping for this workflow execution.
+     * Enables or disables time skipping for this execution.
      *
      * Generated from protobuf field <code>bool enabled = 1;</code>
      */
@@ -43,9 +63,10 @@ class TimeSkippingConfig extends \Google\Protobuf\Internal\Message
      */
     protected $fast_forward_config = null;
     /**
-     * By default, executions started by another execution (e.g. a child workflow of a parent workflow or
-     * a schedule with the time-skipping policy enabled) inherit the "enabled" flag and skip time when possible.
-     * This flag disables that inheritance.
+     * By default, executions started by another execution (e.g. child workflows or workflows started by
+     * a schedule with time skipping enabled) inherit the "enabled" flag at startup and skip time when possible.
+     * This flag disables that inheritance. It does not prevent virtual-time inheritance or propagation
+     * across runs within the same execution.
      *
      * Generated from protobuf field <code>bool disable_propagation = 3;</code>
      */
@@ -72,13 +93,14 @@ class TimeSkippingConfig extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type bool $enabled
-     *           Enables or disables time skipping for this workflow execution.
+     *           Enables or disables time skipping for this execution.
      *     @type \Temporal\Api\Common\V1\FastForwardConfig $fast_forward_config
      *           An optional opt-in to control time-skipping behavior through fast-forward; see its definition for details.
      *     @type bool $disable_propagation
-     *           By default, executions started by another execution (e.g. a child workflow of a parent workflow or
-     *           a schedule with the time-skipping policy enabled) inherit the "enabled" flag and skip time when possible.
-     *           This flag disables that inheritance.
+     *           By default, executions started by another execution (e.g. child workflows or workflows started by
+     *           a schedule with time skipping enabled) inherit the "enabled" flag at startup and skip time when possible.
+     *           This flag disables that inheritance. It does not prevent virtual-time inheritance or propagation
+     *           across runs within the same execution.
      *     @type int $max_session_skip_count
      *           The maximum number of skips allowed every time this field is updated. It protects the execution from
      *           situations like unlimited retries when backoff is skipped.
@@ -97,7 +119,7 @@ class TimeSkippingConfig extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Enables or disables time skipping for this workflow execution.
+     * Enables or disables time skipping for this execution.
      *
      * Generated from protobuf field <code>bool enabled = 1;</code>
      * @return bool
@@ -108,7 +130,7 @@ class TimeSkippingConfig extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Enables or disables time skipping for this workflow execution.
+     * Enables or disables time skipping for this execution.
      *
      * Generated from protobuf field <code>bool enabled = 1;</code>
      * @param bool $var
@@ -157,9 +179,10 @@ class TimeSkippingConfig extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * By default, executions started by another execution (e.g. a child workflow of a parent workflow or
-     * a schedule with the time-skipping policy enabled) inherit the "enabled" flag and skip time when possible.
-     * This flag disables that inheritance.
+     * By default, executions started by another execution (e.g. child workflows or workflows started by
+     * a schedule with time skipping enabled) inherit the "enabled" flag at startup and skip time when possible.
+     * This flag disables that inheritance. It does not prevent virtual-time inheritance or propagation
+     * across runs within the same execution.
      *
      * Generated from protobuf field <code>bool disable_propagation = 3;</code>
      * @return bool
@@ -170,9 +193,10 @@ class TimeSkippingConfig extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * By default, executions started by another execution (e.g. a child workflow of a parent workflow or
-     * a schedule with the time-skipping policy enabled) inherit the "enabled" flag and skip time when possible.
-     * This flag disables that inheritance.
+     * By default, executions started by another execution (e.g. child workflows or workflows started by
+     * a schedule with time skipping enabled) inherit the "enabled" flag at startup and skip time when possible.
+     * This flag disables that inheritance. It does not prevent virtual-time inheritance or propagation
+     * across runs within the same execution.
      *
      * Generated from protobuf field <code>bool disable_propagation = 3;</code>
      * @param bool $var

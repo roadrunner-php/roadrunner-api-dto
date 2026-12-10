@@ -10,7 +10,7 @@ use Google\Protobuf\Internal\GPBUtil;
 use Google\Protobuf\RepeatedField;
 
 /**
- * Describes the current time-skipping state of a workflow execution.
+ * Describes the current time-skipping state of an execution.
  * Experimental. Might change in the future.
  *
  * Generated from protobuf message <code>temporal.api.common.v1.TimeSkippingInfo</code>
@@ -18,8 +18,8 @@ use Google\Protobuf\RepeatedField;
 class TimeSkippingInfo extends \Google\Protobuf\Internal\Message
 {
     /**
-     * Current virtual time of the execution. If the execution hasn't skipped
-     * any time yet, it will be the same as wall clock time.
+     * Current virtual time of the execution. It is the same as wall clock time if the execution has
+     * neither skipped time itself nor inherited any skipped duration.
      *
      * Generated from protobuf field <code>.google.protobuf.Timestamp current_time = 1;</code>
      */
@@ -54,8 +54,8 @@ class TimeSkippingInfo extends \Google\Protobuf\Internal\Message
      *     Optional. Data for populating the Message object.
      *
      *     @type \Google\Protobuf\Timestamp $current_time
-     *           Current virtual time of the execution. If the execution hasn't skipped
-     *           any time yet, it will be the same as wall clock time.
+     *           Current virtual time of the execution. It is the same as wall clock time if the execution has
+     *           neither skipped time itself nor inherited any skipped duration.
      *     @type \Temporal\Api\Common\V1\TimeSkippingConfig $effective_config
      *           The current effective time-skipping config, which can differ from the config the user last set:
      *           internally-defaulted fields are populated, and `enabled` reflects whether the execution is still
@@ -74,8 +74,8 @@ class TimeSkippingInfo extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Current virtual time of the execution. If the execution hasn't skipped
-     * any time yet, it will be the same as wall clock time.
+     * Current virtual time of the execution. It is the same as wall clock time if the execution has
+     * neither skipped time itself nor inherited any skipped duration.
      *
      * Generated from protobuf field <code>.google.protobuf.Timestamp current_time = 1;</code>
      * @return \Google\Protobuf\Timestamp|null
@@ -96,8 +96,8 @@ class TimeSkippingInfo extends \Google\Protobuf\Internal\Message
     }
 
     /**
-     * Current virtual time of the execution. If the execution hasn't skipped
-     * any time yet, it will be the same as wall clock time.
+     * Current virtual time of the execution. It is the same as wall clock time if the execution has
+     * neither skipped time itself nor inherited any skipped duration.
      *
      * Generated from protobuf field <code>.google.protobuf.Timestamp current_time = 1;</code>
      * @param \Google\Protobuf\Timestamp $var

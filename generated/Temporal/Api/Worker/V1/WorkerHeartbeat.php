@@ -159,6 +159,15 @@ class WorkerHeartbeat extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>.temporal.api.session.v1.WorkerSessionOptions session_options = 26;</code>
      */
     protected $session_options = null;
+    /**
+     * Cumulative activity binding changes for RecordWorkerHeartbeatRequest's version range.
+     * Only sent through RecordWorkerHeartbeat, which acknowledges the reported version.
+     * Only set when the namespace advertises automatic_activity_rescheduling.
+     * Omitted from worker visibility responses.
+     *
+     * Generated from protobuf field <code>.temporal.api.worker.v1.WorkerActivityInfo activity_info = 27;</code>
+     */
+    protected $activity_info = null;
 
     /**
      * Constructor.
@@ -213,6 +222,11 @@ class WorkerHeartbeat extends \Google\Protobuf\Internal\Message
      *           The worker's session options, as sent on its polls. Lets the server recognize a multi-session worker that has
      *           stopped, so it can move the workflows bound to it to other workers. Unset for a worker without sessions.
      *           Not used in the case of single-session workers.
+     *     @type \Temporal\Api\Worker\V1\WorkerActivityInfo $activity_info
+     *           Cumulative activity binding changes for RecordWorkerHeartbeatRequest's version range.
+     *           Only sent through RecordWorkerHeartbeat, which acknowledges the reported version.
+     *           Only set when the namespace advertises automatic_activity_rescheduling.
+     *           Omitted from worker visibility responses.
      * }
      */
     public function __construct($data = NULL) {
@@ -995,6 +1009,47 @@ class WorkerHeartbeat extends \Google\Protobuf\Internal\Message
     public function setSessionOptions(\Temporal\Api\Session\V1\WorkerSessionOptions|null $var)
     {
         $this->session_options = $var;
+
+        return $this;
+    }
+
+    /**
+     * Cumulative activity binding changes for RecordWorkerHeartbeatRequest's version range.
+     * Only sent through RecordWorkerHeartbeat, which acknowledges the reported version.
+     * Only set when the namespace advertises automatic_activity_rescheduling.
+     * Omitted from worker visibility responses.
+     *
+     * Generated from protobuf field <code>.temporal.api.worker.v1.WorkerActivityInfo activity_info = 27;</code>
+     * @return \Temporal\Api\Worker\V1\WorkerActivityInfo|null
+     */
+    public function getActivityInfo()
+    {
+        return $this->activity_info;
+    }
+
+    public function hasActivityInfo()
+    {
+        return isset($this->activity_info);
+    }
+
+    public function clearActivityInfo()
+    {
+        unset($this->activity_info);
+    }
+
+    /**
+     * Cumulative activity binding changes for RecordWorkerHeartbeatRequest's version range.
+     * Only sent through RecordWorkerHeartbeat, which acknowledges the reported version.
+     * Only set when the namespace advertises automatic_activity_rescheduling.
+     * Omitted from worker visibility responses.
+     *
+     * Generated from protobuf field <code>.temporal.api.worker.v1.WorkerActivityInfo activity_info = 27;</code>
+     * @param \Temporal\Api\Worker\V1\WorkerActivityInfo $var
+     * @return $this
+     */
+    public function setActivityInfo(\Temporal\Api\Worker\V1\WorkerActivityInfo|null $var)
+    {
+        $this->activity_info = $var;
 
         return $this;
     }

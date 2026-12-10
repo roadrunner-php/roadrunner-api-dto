@@ -19,6 +19,10 @@ class PollerGroupInfo extends \Google\Protobuf\Internal\Message
      */
     protected $id = '';
     /**
+     * Weight for the worker to use to allocate polls. If using poller groups,
+     * the worker should keep at least one pending poll per advertised poller group
+     * (even if a poller's weight is 0), then allocate remaining pollers based upon weight.
+     *
      * Generated from protobuf field <code>float weight = 2;</code>
      */
     protected $weight = 0.0;
@@ -31,6 +35,9 @@ class PollerGroupInfo extends \Google\Protobuf\Internal\Message
      *
      *     @type string $id
      *     @type float $weight
+     *           Weight for the worker to use to allocate polls. If using poller groups,
+     *           the worker should keep at least one pending poll per advertised poller group
+     *           (even if a poller's weight is 0), then allocate remaining pollers based upon weight.
      * }
      */
     public function __construct($data = NULL) {
@@ -61,6 +68,10 @@ class PollerGroupInfo extends \Google\Protobuf\Internal\Message
     }
 
     /**
+     * Weight for the worker to use to allocate polls. If using poller groups,
+     * the worker should keep at least one pending poll per advertised poller group
+     * (even if a poller's weight is 0), then allocate remaining pollers based upon weight.
+     *
      * Generated from protobuf field <code>float weight = 2;</code>
      * @return float
      */
@@ -70,6 +81,10 @@ class PollerGroupInfo extends \Google\Protobuf\Internal\Message
     }
 
     /**
+     * Weight for the worker to use to allocate polls. If using poller groups,
+     * the worker should keep at least one pending poll per advertised poller group
+     * (even if a poller's weight is 0), then allocate remaining pollers based upon weight.
+     *
      * Generated from protobuf field <code>float weight = 2;</code>
      * @param float $var
      * @return $this

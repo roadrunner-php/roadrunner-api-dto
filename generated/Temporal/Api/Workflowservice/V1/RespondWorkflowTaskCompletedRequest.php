@@ -166,6 +166,13 @@ class RespondWorkflowTaskCompletedRequest extends \Google\Protobuf\Internal\Mess
      * Generated from protobuf field <code>bool intermediate_page = 22;</code>
      */
     protected $intermediate_page = false;
+    /**
+     * Experimental. True if this Workflow Task completion is a heartbeat triggered by a
+     * Workflow Heartbeat Notification, rather than the SDK's normal heartbeat timer.
+     *
+     * Generated from protobuf field <code>bool notification_triggered_heartbeat = 23;</code>
+     */
+    protected $notification_triggered_heartbeat = false;
 
     /**
      * Constructor.
@@ -235,6 +242,9 @@ class RespondWorkflowTaskCompletedRequest extends \Google\Protobuf\Internal\Mess
      *           True for non-final pages of a paginated workflow task completion. The final page's
      *           `page_number` tells the server how many intermediate pages (0..page_number-1) preceded it.
      *           May only be used when the namespace capability workflow_task_completion_pagination is true.
+     *     @type bool $notification_triggered_heartbeat
+     *           Experimental. True if this Workflow Task completion is a heartbeat triggered by a
+     *           Workflow Heartbeat Notification, rather than the SDK's normal heartbeat timer.
      * }
      */
     public function __construct($data = NULL) {
@@ -930,6 +940,33 @@ class RespondWorkflowTaskCompletedRequest extends \Google\Protobuf\Internal\Mess
     public function setIntermediatePage(bool $var)
     {
         $this->intermediate_page = $var;
+
+        return $this;
+    }
+
+    /**
+     * Experimental. True if this Workflow Task completion is a heartbeat triggered by a
+     * Workflow Heartbeat Notification, rather than the SDK's normal heartbeat timer.
+     *
+     * Generated from protobuf field <code>bool notification_triggered_heartbeat = 23;</code>
+     * @return bool
+     */
+    public function getNotificationTriggeredHeartbeat()
+    {
+        return $this->notification_triggered_heartbeat;
+    }
+
+    /**
+     * Experimental. True if this Workflow Task completion is a heartbeat triggered by a
+     * Workflow Heartbeat Notification, rather than the SDK's normal heartbeat timer.
+     *
+     * Generated from protobuf field <code>bool notification_triggered_heartbeat = 23;</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setNotificationTriggeredHeartbeat(bool $var)
+    {
+        $this->notification_triggered_heartbeat = $var;
 
         return $this;
     }

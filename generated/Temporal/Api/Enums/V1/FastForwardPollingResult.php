@@ -11,8 +11,9 @@ use UnexpectedValueException;
  * FastForwardPollingResult is the result of polling and waiting for a fast-forward to complete
  * on a time-skipping execution.
  * FAST_FORWARD_POLLING_RESULT_POLL_TIMEOUT and FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_COMPLETED
- * are the normal poll outcomes; FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_FAILED means the
- * fast-forward can no longer complete.
+ * are the normal poll outcomes. FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_FAILED indicates an error,
+ * while FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_INCOMPLETE means the execution ended before the
+ * fast-forward completed.
  * Experimental. Might change in the future.
  *
  * Protobuf type <code>temporal.api.enums.v1.FastForwardPollingResult</code>
@@ -38,21 +39,27 @@ class FastForwardPollingResult
      */
     const FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_COMPLETED = 2;
     /**
-     * The fast-forward can no longer complete, which usually indicates improper usage of
-     * fast-forward on the client side. Possible reasons: the `fast_forward_id` does not match
-     * the execution's current fast-forward, the execution ended before the fast-forward
-     * completed, the fast-forward config was updated while the poll was in flight, etc.
+     * The fast-forward can no longer complete due to an error.
+     * Possible causes include a `fast_forward_id` that does not match the execution's current fast-forward
+     * or a change to the fast-forward configuration while the poll was in flight.
      * See `failed_reason` in the response for the specific cause.
      *
      * Generated from protobuf enum <code>FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_FAILED = 3;</code>
      */
     const FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_FAILED = 3;
+    /**
+     * The execution ended before the fast-forward could complete.
+     *
+     * Generated from protobuf enum <code>FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_INCOMPLETE = 4;</code>
+     */
+    const FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_INCOMPLETE = 4;
 
     private static $valueToName = [
         self::FAST_FORWARD_POLLING_RESULT_UNSPECIFIED => 'FAST_FORWARD_POLLING_RESULT_UNSPECIFIED',
         self::FAST_FORWARD_POLLING_RESULT_POLL_TIMEOUT => 'FAST_FORWARD_POLLING_RESULT_POLL_TIMEOUT',
         self::FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_COMPLETED => 'FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_COMPLETED',
         self::FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_FAILED => 'FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_FAILED',
+        self::FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_INCOMPLETE => 'FAST_FORWARD_POLLING_RESULT_FAST_FORWARD_INCOMPLETE',
     ];
 
     public static function name($value)

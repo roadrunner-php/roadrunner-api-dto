@@ -128,6 +128,20 @@ class Capabilities extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>bool standalone_nexus_operation_batch_operations = 18;</code>
      */
     protected $standalone_nexus_operation_batch_operations = false;
+    /**
+     * True if the namespace supports attaching NexusHandler-variant callbacks
+     * to standalone Nexus operations.
+     *
+     * Generated from protobuf field <code>bool standalone_nexus_operation_nexus_handler_callbacks = 19;</code>
+     */
+    protected $standalone_nexus_operation_nexus_handler_callbacks = false;
+    /**
+     * True if RecordWorkerHeartbeat supports activity binding reports and
+     * automatic rescheduling of activities when their worker's heartbeat lease expires.
+     *
+     * Generated from protobuf field <code>bool automatic_activity_rescheduling = 20;</code>
+     */
+    protected $automatic_activity_rescheduling = false;
 
     /**
      * Constructor.
@@ -175,6 +189,12 @@ class Capabilities extends \Google\Protobuf\Internal\Message
      *           True if the namespace supports standalone activity operator commands.
      *     @type bool $standalone_nexus_operation_batch_operations
      *           True if the namespace supports batch operations on standalone Nexus operations.
+     *     @type bool $standalone_nexus_operation_nexus_handler_callbacks
+     *           True if the namespace supports attaching NexusHandler-variant callbacks
+     *           to standalone Nexus operations.
+     *     @type bool $automatic_activity_rescheduling
+     *           True if RecordWorkerHeartbeat supports activity binding reports and
+     *           automatic rescheduling of activities when their worker's heartbeat lease expires.
      * }
      */
     public function __construct($data = NULL) {
@@ -636,6 +656,60 @@ class Capabilities extends \Google\Protobuf\Internal\Message
     public function setStandaloneNexusOperationBatchOperations(bool $var)
     {
         $this->standalone_nexus_operation_batch_operations = $var;
+
+        return $this;
+    }
+
+    /**
+     * True if the namespace supports attaching NexusHandler-variant callbacks
+     * to standalone Nexus operations.
+     *
+     * Generated from protobuf field <code>bool standalone_nexus_operation_nexus_handler_callbacks = 19;</code>
+     * @return bool
+     */
+    public function getStandaloneNexusOperationNexusHandlerCallbacks()
+    {
+        return $this->standalone_nexus_operation_nexus_handler_callbacks;
+    }
+
+    /**
+     * True if the namespace supports attaching NexusHandler-variant callbacks
+     * to standalone Nexus operations.
+     *
+     * Generated from protobuf field <code>bool standalone_nexus_operation_nexus_handler_callbacks = 19;</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setStandaloneNexusOperationNexusHandlerCallbacks(bool $var)
+    {
+        $this->standalone_nexus_operation_nexus_handler_callbacks = $var;
+
+        return $this;
+    }
+
+    /**
+     * True if RecordWorkerHeartbeat supports activity binding reports and
+     * automatic rescheduling of activities when their worker's heartbeat lease expires.
+     *
+     * Generated from protobuf field <code>bool automatic_activity_rescheduling = 20;</code>
+     * @return bool
+     */
+    public function getAutomaticActivityRescheduling()
+    {
+        return $this->automatic_activity_rescheduling;
+    }
+
+    /**
+     * True if RecordWorkerHeartbeat supports activity binding reports and
+     * automatic rescheduling of activities when their worker's heartbeat lease expires.
+     *
+     * Generated from protobuf field <code>bool automatic_activity_rescheduling = 20;</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setAutomaticActivityRescheduling(bool $var)
+    {
+        $this->automatic_activity_rescheduling = $var;
 
         return $this;
     }

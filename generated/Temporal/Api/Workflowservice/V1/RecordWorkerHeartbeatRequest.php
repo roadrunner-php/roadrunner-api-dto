@@ -10,6 +10,9 @@ use Google\Protobuf\Internal\GPBUtil;
 use Google\Protobuf\RepeatedField;
 
 /**
+ * Reports heartbeats and task binding changes for a worker group.
+ * See the RecordWorkerHeartbeat rpc for the full protocol (ordering, retries, acknowledgment).
+ *
  * Generated from protobuf message <code>temporal.api.workflowservice.v1.RecordWorkerHeartbeatRequest</code>
  */
 class RecordWorkerHeartbeatRequest extends \Google\Protobuf\Internal\Message
@@ -36,6 +39,18 @@ class RecordWorkerHeartbeatRequest extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>string resource_id = 4;</code>
      */
     protected $resource_id = '';
+    /**
+     * Generated from protobuf field <code>.temporal.api.worker.v1.HeartbeatVersion version = 5;</code>
+     */
+    protected $version = null;
+    /**
+     * Requested heartbeat timeout shared by all workers in the group.
+     * Unset or zero inherits the namespace default. Positive values request an override.
+     * Negative values disable lease tracking for this group.
+     *
+     * Generated from protobuf field <code>.google.protobuf.Duration heartbeat_timeout = 6;</code>
+     */
+    protected $heartbeat_timeout = null;
 
     /**
      * Constructor.
@@ -50,6 +65,11 @@ class RecordWorkerHeartbeatRequest extends \Google\Protobuf\Internal\Message
      *     @type \Temporal\Api\Worker\V1\WorkerHeartbeat[] $worker_heartbeat
      *     @type string $resource_id
      *           Resource ID for routing. Contains the worker grouping key.
+     *     @type \Temporal\Api\Worker\V1\HeartbeatVersion $version
+     *     @type \Google\Protobuf\Duration $heartbeat_timeout
+     *           Requested heartbeat timeout shared by all workers in the group.
+     *           Unset or zero inherits the namespace default. Positive values request an override.
+     *           Negative values disable lease tracking for this group.
      * }
      */
     public function __construct($data = NULL) {
@@ -153,6 +173,76 @@ class RecordWorkerHeartbeatRequest extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkString($var, true);
         $this->resource_id = $var;
+
+        return $this;
+    }
+
+    /**
+     * Generated from protobuf field <code>.temporal.api.worker.v1.HeartbeatVersion version = 5;</code>
+     * @return \Temporal\Api\Worker\V1\HeartbeatVersion|null
+     */
+    public function getVersion()
+    {
+        return $this->version;
+    }
+
+    public function hasVersion()
+    {
+        return isset($this->version);
+    }
+
+    public function clearVersion()
+    {
+        unset($this->version);
+    }
+
+    /**
+     * Generated from protobuf field <code>.temporal.api.worker.v1.HeartbeatVersion version = 5;</code>
+     * @param \Temporal\Api\Worker\V1\HeartbeatVersion $var
+     * @return $this
+     */
+    public function setVersion(\Temporal\Api\Worker\V1\HeartbeatVersion|null $var)
+    {
+        $this->version = $var;
+
+        return $this;
+    }
+
+    /**
+     * Requested heartbeat timeout shared by all workers in the group.
+     * Unset or zero inherits the namespace default. Positive values request an override.
+     * Negative values disable lease tracking for this group.
+     *
+     * Generated from protobuf field <code>.google.protobuf.Duration heartbeat_timeout = 6;</code>
+     * @return \Google\Protobuf\Duration|null
+     */
+    public function getHeartbeatTimeout()
+    {
+        return $this->heartbeat_timeout;
+    }
+
+    public function hasHeartbeatTimeout()
+    {
+        return isset($this->heartbeat_timeout);
+    }
+
+    public function clearHeartbeatTimeout()
+    {
+        unset($this->heartbeat_timeout);
+    }
+
+    /**
+     * Requested heartbeat timeout shared by all workers in the group.
+     * Unset or zero inherits the namespace default. Positive values request an override.
+     * Negative values disable lease tracking for this group.
+     *
+     * Generated from protobuf field <code>.google.protobuf.Duration heartbeat_timeout = 6;</code>
+     * @param \Google\Protobuf\Duration $var
+     * @return $this
+     */
+    public function setHeartbeatTimeout(\Google\Protobuf\Duration|null $var)
+    {
+        $this->heartbeat_timeout = $var;
 
         return $this;
     }

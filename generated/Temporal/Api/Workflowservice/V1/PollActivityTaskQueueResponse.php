@@ -175,6 +175,13 @@ class PollActivityTaskQueueResponse extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>.temporal.api.nexus.v1.PropagatedSerializationContext propagated_nexus_serialization_context = 23;</code>
      */
     protected $propagated_nexus_serialization_context = null;
+    /**
+     * For a workflow activity, the id of its `ACTIVITY_TASK_SCHEDULED` event. Each attempt of the
+     * activity has the same value. Zero for a standalone activity, or if the server does not set it.
+     *
+     * Generated from protobuf field <code>int64 scheduled_event_id = 24;</code>
+     */
+    protected $scheduled_event_id = 0;
 
     /**
      * Constructor.
@@ -251,6 +258,9 @@ class PollActivityTaskQueueResponse extends \Google\Protobuf\Internal\Message
      *               according to the weights.
      *     @type \Temporal\Api\Nexus\V1\PropagatedSerializationContext $propagated_nexus_serialization_context
      *           Serialization context propagated from the Nexus caller that started this activity.
+     *     @type int|string $scheduled_event_id
+     *           For a workflow activity, the id of its `ACTIVITY_TASK_SCHEDULED` event. Each attempt of the
+     *           activity has the same value. Zero for a standalone activity, or if the server does not set it.
      * }
      */
     public function __construct($data = NULL) {
@@ -1057,6 +1067,34 @@ class PollActivityTaskQueueResponse extends \Google\Protobuf\Internal\Message
     public function setPropagatedNexusSerializationContext(\Temporal\Api\Nexus\V1\PropagatedSerializationContext|null $var)
     {
         $this->propagated_nexus_serialization_context = $var;
+
+        return $this;
+    }
+
+    /**
+     * For a workflow activity, the id of its `ACTIVITY_TASK_SCHEDULED` event. Each attempt of the
+     * activity has the same value. Zero for a standalone activity, or if the server does not set it.
+     *
+     * Generated from protobuf field <code>int64 scheduled_event_id = 24;</code>
+     * @return int|string
+     */
+    public function getScheduledEventId()
+    {
+        return $this->scheduled_event_id;
+    }
+
+    /**
+     * For a workflow activity, the id of its `ACTIVITY_TASK_SCHEDULED` event. Each attempt of the
+     * activity has the same value. Zero for a standalone activity, or if the server does not set it.
+     *
+     * Generated from protobuf field <code>int64 scheduled_event_id = 24;</code>
+     * @param int|string $var
+     * @return $this
+     */
+    public function setScheduledEventId(int|string $var)
+    {
+        GPBUtil::checkInt64($var);
+        $this->scheduled_event_id = $var;
 
         return $this;
     }
