@@ -325,8 +325,8 @@ class WorkflowExecutionStartedEventAttributes extends \Google\Protobuf\Internal\
     protected $time_skipping_config = null;
     /**
      * Experimental.
-     * The time-skipping state propagated from a previous run of this workflow. This can be nil
-     * if no time skipping has occurred or there is no previous run.
+     * The time-skipping state inherited from the execution or previous run that started this run.
+     * Unset if no time-skipping state was propagated.
      *
      * Generated from protobuf field <code>.temporal.api.common.v1.TimeSkippingStatePropagation time_skipping_state_propagation = 43;</code>
      */
@@ -511,8 +511,8 @@ class WorkflowExecutionStartedEventAttributes extends \Google\Protobuf\Internal\
      *           will be reflected in the WorkflowExecutionOptionsUpdatedEvent.
      *     @type \Temporal\Api\Common\V1\TimeSkippingStatePropagation $time_skipping_state_propagation
      *           Experimental.
-     *           The time-skipping state propagated from a previous run of this workflow. This can be nil
-     *           if no time skipping has occurred or there is no previous run.
+     *           The time-skipping state inherited from the execution or previous run that started this run.
+     *           Unset if no time-skipping state was propagated.
      *     @type \Temporal\Api\Nexus\V1\PropagatedSerializationContext $propagated_nexus_serialization_context
      *           Serialization context propagated from the Nexus caller that started this workflow.
      *     @type \Temporal\Api\Session\V1\SessionInfo $inherited_session_info
@@ -1935,8 +1935,8 @@ class WorkflowExecutionStartedEventAttributes extends \Google\Protobuf\Internal\
 
     /**
      * Experimental.
-     * The time-skipping state propagated from a previous run of this workflow. This can be nil
-     * if no time skipping has occurred or there is no previous run.
+     * The time-skipping state inherited from the execution or previous run that started this run.
+     * Unset if no time-skipping state was propagated.
      *
      * Generated from protobuf field <code>.temporal.api.common.v1.TimeSkippingStatePropagation time_skipping_state_propagation = 43;</code>
      * @return \Temporal\Api\Common\V1\TimeSkippingStatePropagation|null
@@ -1958,8 +1958,8 @@ class WorkflowExecutionStartedEventAttributes extends \Google\Protobuf\Internal\
 
     /**
      * Experimental.
-     * The time-skipping state propagated from a previous run of this workflow. This can be nil
-     * if no time skipping has occurred or there is no previous run.
+     * The time-skipping state inherited from the execution or previous run that started this run.
+     * Unset if no time-skipping state was propagated.
      *
      * Generated from protobuf field <code>.temporal.api.common.v1.TimeSkippingStatePropagation time_skipping_state_propagation = 43;</code>
      * @param \Temporal\Api\Common\V1\TimeSkippingStatePropagation $var

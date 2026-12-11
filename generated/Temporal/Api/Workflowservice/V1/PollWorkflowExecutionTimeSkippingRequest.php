@@ -30,7 +30,7 @@ class PollWorkflowExecutionTimeSkippingRequest extends \Google\Protobuf\Internal
     protected $workflow_execution = null;
     /**
      * Required. Identifies the fast-forward whose completion the caller wants to wait for.
-     * Must match the `fast_forward_id` set in the execution's TimeSkippingConfig.
+     * Must match `TimeSkippingConfig.fast_forward_config.id` for the execution.
      *
      * Generated from protobuf field <code>string fast_forward_id = 3;</code>
      */
@@ -46,7 +46,7 @@ class PollWorkflowExecutionTimeSkippingRequest extends \Google\Protobuf\Internal
      *     @type \Temporal\Api\Common\V1\WorkflowExecution $workflow_execution
      *     @type string $fast_forward_id
      *           Required. Identifies the fast-forward whose completion the caller wants to wait for.
-     *           Must match the `fast_forward_id` set in the execution's TimeSkippingConfig.
+     *           Must match `TimeSkippingConfig.fast_forward_config.id` for the execution.
      * }
      */
     public function __construct($data = NULL) {
@@ -109,7 +109,7 @@ class PollWorkflowExecutionTimeSkippingRequest extends \Google\Protobuf\Internal
 
     /**
      * Required. Identifies the fast-forward whose completion the caller wants to wait for.
-     * Must match the `fast_forward_id` set in the execution's TimeSkippingConfig.
+     * Must match `TimeSkippingConfig.fast_forward_config.id` for the execution.
      *
      * Generated from protobuf field <code>string fast_forward_id = 3;</code>
      * @return string
@@ -121,7 +121,7 @@ class PollWorkflowExecutionTimeSkippingRequest extends \Google\Protobuf\Internal
 
     /**
      * Required. Identifies the fast-forward whose completion the caller wants to wait for.
-     * Must match the `fast_forward_id` set in the execution's TimeSkippingConfig.
+     * Must match `TimeSkippingConfig.fast_forward_config.id` for the execution.
      *
      * Generated from protobuf field <code>string fast_forward_id = 3;</code>
      * @param string $var

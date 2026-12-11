@@ -29,10 +29,9 @@ class WorkflowExecutionOptions extends \Google\Protobuf\Internal\Message
     /**
      * Experimental.
      * The time-skipping configuration for this workflow execution.
-     * When `fast_forward` is set, time will be fast-forwarded to a future point relative
-     * to the current workflow timestamp. Each call takes effect, even if
-     * `fast_forward` is set to the same duration, since the target time is recalculated
-     * from the current timestamp on every call.
+     * When enabled is true and fast_forward_config is set, time will be fast-forwarded to a future point
+     * relative to the current workflow virtual time. Each update that applies time_skipping_config
+     * recalculates the target from the current virtual time, even if fast_forward_config.duration is unchanged.
      * This field must be updated as a whole; updating individual sub-fields is not supported.
      * When setting the update mask in `UpdateWorkflowExecutionOptionsRequest`, 
      * `BatchOperationUpdateWorkflowExecutionOptions`, etc., use a mask that covers the entire field.
@@ -54,10 +53,9 @@ class WorkflowExecutionOptions extends \Google\Protobuf\Internal\Message
      *     @type \Temporal\Api\Common\V1\TimeSkippingConfig $time_skipping_config
      *           Experimental.
      *           The time-skipping configuration for this workflow execution.
-     *           When `fast_forward` is set, time will be fast-forwarded to a future point relative
-     *           to the current workflow timestamp. Each call takes effect, even if
-     *           `fast_forward` is set to the same duration, since the target time is recalculated
-     *           from the current timestamp on every call.
+     *           When enabled is true and fast_forward_config is set, time will be fast-forwarded to a future point
+     *           relative to the current workflow virtual time. Each update that applies time_skipping_config
+     *           recalculates the target from the current virtual time, even if fast_forward_config.duration is unchanged.
      *           This field must be updated as a whole; updating individual sub-fields is not supported.
      *           When setting the update mask in `UpdateWorkflowExecutionOptionsRequest`, 
      *           `BatchOperationUpdateWorkflowExecutionOptions`, etc., use a mask that covers the entire field.
@@ -141,10 +139,9 @@ class WorkflowExecutionOptions extends \Google\Protobuf\Internal\Message
     /**
      * Experimental.
      * The time-skipping configuration for this workflow execution.
-     * When `fast_forward` is set, time will be fast-forwarded to a future point relative
-     * to the current workflow timestamp. Each call takes effect, even if
-     * `fast_forward` is set to the same duration, since the target time is recalculated
-     * from the current timestamp on every call.
+     * When enabled is true and fast_forward_config is set, time will be fast-forwarded to a future point
+     * relative to the current workflow virtual time. Each update that applies time_skipping_config
+     * recalculates the target from the current virtual time, even if fast_forward_config.duration is unchanged.
      * This field must be updated as a whole; updating individual sub-fields is not supported.
      * When setting the update mask in `UpdateWorkflowExecutionOptionsRequest`, 
      * `BatchOperationUpdateWorkflowExecutionOptions`, etc., use a mask that covers the entire field.
@@ -170,10 +167,9 @@ class WorkflowExecutionOptions extends \Google\Protobuf\Internal\Message
     /**
      * Experimental.
      * The time-skipping configuration for this workflow execution.
-     * When `fast_forward` is set, time will be fast-forwarded to a future point relative
-     * to the current workflow timestamp. Each call takes effect, even if
-     * `fast_forward` is set to the same duration, since the target time is recalculated
-     * from the current timestamp on every call.
+     * When enabled is true and fast_forward_config is set, time will be fast-forwarded to a future point
+     * relative to the current workflow virtual time. Each update that applies time_skipping_config
+     * recalculates the target from the current virtual time, even if fast_forward_config.duration is unchanged.
      * This field must be updated as a whole; updating individual sub-fields is not supported.
      * When setting the update mask in `UpdateWorkflowExecutionOptionsRequest`, 
      * `BatchOperationUpdateWorkflowExecutionOptions`, etc., use a mask that covers the entire field.
