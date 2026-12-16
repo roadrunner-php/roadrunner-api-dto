@@ -45,6 +45,7 @@ jobs:
           echo "api=${api}" >> "$GITHUB_OUTPUT"
           echo "version=${api#v}" >> "$GITHUB_OUTPUT"
           echo "temporal=${temporal}" >> "$GITHUB_OUTPUT"
+          echo "temporal_version=${temporal#v}" >> "$GITHUB_OUTPUT"
           echo "Latest API: ${api}, latest Temporal API: ${temporal}"
 
       - name: 📦 Initialise the api-cloud submodule
@@ -86,8 +87,8 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           base: 2.x
           branch: deps/update-api
-          commit-message: "feat: update API to ${{ steps.tags.outputs.version }}"
-          title: "feat: update API to ${{ steps.tags.outputs.version }}"
+          commit-message: "feat: update API to RR ${{ steps.tags.outputs.version }}, Temporal ${{ steps.tags.outputs.temporal_version }}"
+          title: "feat: update API to RR ${{ steps.tags.outputs.version }}, Temporal ${{ steps.tags.outputs.temporal_version }}"
           body: |
             Automated update of the RoadRunner API submodules and the generated DTOs.
 
