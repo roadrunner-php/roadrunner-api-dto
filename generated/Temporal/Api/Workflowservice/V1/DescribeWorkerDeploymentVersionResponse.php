@@ -24,6 +24,15 @@ class DescribeWorkerDeploymentVersionResponse extends \Google\Protobuf\Internal\
      * Generated from protobuf field <code>repeated .temporal.api.workflowservice.v1.DescribeWorkerDeploymentVersionResponse.VersionTaskQueue version_task_queues = 2;</code>
      */
     private $version_task_queues;
+    /**
+     * EXPERIMENTAL. This field is subject to change or removal in the future.
+     * The approximate count of loaded single-session queues in matching service for the whole namespace.
+     * Meant for use of scaling controllers to limit concurrency of single-session workers.
+     * Only set if `report_stats` is set on the request.
+     *
+     * Generated from protobuf field <code>int64 loaded_single_session_queues = 10;</code>
+     */
+    protected $loaded_single_session_queues = 0;
 
     /**
      * Constructor.
@@ -34,6 +43,11 @@ class DescribeWorkerDeploymentVersionResponse extends \Google\Protobuf\Internal\
      *     @type \Temporal\Api\Deployment\V1\WorkerDeploymentVersionInfo $worker_deployment_version_info
      *     @type \Temporal\Api\Workflowservice\V1\DescribeWorkerDeploymentVersionResponse\VersionTaskQueue[] $version_task_queues
      *           All the Task Queues that have ever polled from this Deployment version.
+     *     @type int|string $loaded_single_session_queues
+     *           EXPERIMENTAL. This field is subject to change or removal in the future.
+     *           The approximate count of loaded single-session queues in matching service for the whole namespace.
+     *           Meant for use of scaling controllers to limit concurrency of single-session workers.
+     *           Only set if `report_stats` is set on the request.
      * }
      */
     public function __construct($data = NULL) {
@@ -94,6 +108,38 @@ class DescribeWorkerDeploymentVersionResponse extends \Google\Protobuf\Internal\
     {
         $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Temporal\Api\Workflowservice\V1\DescribeWorkerDeploymentVersionResponse\VersionTaskQueue::class);
         $this->version_task_queues = $arr;
+
+        return $this;
+    }
+
+    /**
+     * EXPERIMENTAL. This field is subject to change or removal in the future.
+     * The approximate count of loaded single-session queues in matching service for the whole namespace.
+     * Meant for use of scaling controllers to limit concurrency of single-session workers.
+     * Only set if `report_stats` is set on the request.
+     *
+     * Generated from protobuf field <code>int64 loaded_single_session_queues = 10;</code>
+     * @return int|string
+     */
+    public function getLoadedSingleSessionQueues()
+    {
+        return $this->loaded_single_session_queues;
+    }
+
+    /**
+     * EXPERIMENTAL. This field is subject to change or removal in the future.
+     * The approximate count of loaded single-session queues in matching service for the whole namespace.
+     * Meant for use of scaling controllers to limit concurrency of single-session workers.
+     * Only set if `report_stats` is set on the request.
+     *
+     * Generated from protobuf field <code>int64 loaded_single_session_queues = 10;</code>
+     * @param int|string $var
+     * @return $this
+     */
+    public function setLoadedSingleSessionQueues(int|string $var)
+    {
+        GPBUtil::checkInt64($var);
+        $this->loaded_single_session_queues = $var;
 
         return $this;
     }
