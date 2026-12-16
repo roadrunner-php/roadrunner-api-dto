@@ -10,15 +10,8 @@
     "rpc",
     "temporal"
   ],
-  "license": "MIT",
   "homepage": "https://roadrunner.dev/",
-  "support": {
-    "docs": "https://docs.roadrunner.dev",
-    "issues": "https://github.com/roadrunner-server/roadrunner/issues",
-    "source": "https://github.com/roadrunner-php/roadrunner-api-dto",
-    "forum": "https://forum.roadrunner.dev",
-    "chat": "https://discord.gg/V6EK4he"
-  },
+  "license": "MIT",
   "authors": [
     {
       "name": "Pavel Buchnev",
@@ -33,6 +26,13 @@
       "homepage": "https://github.com/roadrunner-server/roadrunner/graphs/contributors"
     }
   ],
+  "support": {
+    "issues": "https://github.com/roadrunner-server/roadrunner/issues",
+    "source": "https://github.com/roadrunner-php/roadrunner-api-dto",
+    "docs": "https://docs.roadrunner.dev",
+    "forum": "https://forum.roadrunner.dev",
+    "chat": "https://discord.gg/spiralphp"
+  },
   "funding": [
     {
       "type": "github",
